@@ -61,7 +61,8 @@ jobs:
           {
             curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/general_url.txt
             curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/general_extensions.txt
-            curl -s https://filters.adtidy.org/ios/filters/3_optimized.txt            
+            curl -s https://filters.adtidy.org/ios/filters/3_optimized.txt
+            curl -s https://raw.githubusercontent.com/0xCUB3/wBlock/main/filters/ad-tracking-hosts.txt
           } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/adguard_privacy.txt
 
       - name: Build Adguard Annoyances
@@ -106,6 +107,8 @@ jobs:
             echo ""
             curl -s https://filters.adtidy.org/ios/filters/118_optimized.txt
             echo ""
+            curl -s https://raw.githubusercontent.com/0xCUB3/wBlock/main/filters/ad-tracking-hosts.txt
+            echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
             # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/general_extensions.txt 
             } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easyprivacy.txt
@@ -130,10 +133,12 @@ jobs:
           {
             # curl -s https://raw.githubusercontent.com/pkrayzy/Krayzylist/main/Blocklist | grep -F '#%#(()=>'
             # echo ""
-            curl -s https://filters.adtidy.org/ios/filters/2.txt | sed -n '/! START: Youtube whitescreen fix/,/! END: Youtube whitescreen fix/p' | grep -F '#%#(()=>'
+            curl -s https://filters.adtidy.org/ios/filters/2.txt | sed -n '/! START: Youtube whitescreen fix/,/! END: Youtube whitescreen fix/p'
             echo ""
-            curl -s https://filters.adtidy.org/ios/filters/5.txt | sed -n '/! YouTube ads/,/! Allowlist/p' | grep -F '#%#(()=>'
-            } | sed '/!#safari_cb_affinity/d' > ./SourceLists/scriptlets.txt
+            curl -s https://filters.adtidy.org/ios/filters/2.txt | sed -n '/! START: Ad-Shield ad reinsertion/,/! END: Ad-Shield ad reinsertion/p'
+            echo ""
+            curl -s https://filters.adtidy.org/ios/filters/5.txt | sed -n '/! YouTube ads/,/! main youtube page - changing view for the first row of elements/p'
+            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/scriptlets.txt
 
       - name: Build uBlock filters
         run: |              
@@ -145,7 +150,7 @@ jobs:
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/quick-fixes.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
             # curl -s https://ublockorigin.github.io/uAssetsCDN/filters/unbreak.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            } | sed 's/!#if env_safari/!#if (adguard_app_ios || adguard_ext_android_cb || adguard_ext_safari || adguard_ext_chromium_mv3)/g' | sed 's/!#if !ext_ubol/!#if (!adguard_app_ios \&\& !adguard_ext_android_cb \&\& !adguard_ext_safari \&\& !adguard_ext_chromium_mv3)/g' | grep -v '!#include' > ./SourceLists/ublock_filters.txt 
+            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_filters.txt 
 
       - name: Build uBlock Privacy
         run: |              
@@ -153,7 +158,7 @@ jobs:
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/badware.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            } | sed 's/!#if env_safari/!#if (adguard_app_ios || adguard_ext_android_cb || adguard_ext_safari || adguard_ext_chromium_mv3)/g' | sed 's/!#if !ext_ubol/!#if (!adguard_app_ios \&\& !adguard_ext_android_cb \&\& !adguard_ext_safari \&\& !adguard_ext_chromium_mv3)/g' | grep -v '!#include' > ./SourceLists/ublock_privacy.txt 
+            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_privacy.txt 
 
       - name: Build uBlock Annoyances
         run: |              
@@ -161,38 +166,23 @@ jobs:
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/annoyances.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/annoyances-cookies.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            } | sed 's/!#if env_safari/!#if (adguard_app_ios || adguard_ext_android_cb || adguard_ext_safari || adguard_ext_chromium_mv3)/g' | sed 's/!#if !ext_ubol/!#if (!adguard_app_ios \&\& !adguard_ext_android_cb \&\& !adguard_ext_safari \&\& !adguard_ext_chromium_mv3)/g' | grep -v '!#include' > ./SourceLists/ublock_annoyances.txt 
+            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_annoyances.txt 
 
       - name: Build Anti-paywall filters
         run: |              
           {
             # curl -s https://raw.githubusercontent.com/liamengland1/miscfilters/master/antipaywall.txt | sed '/^! Bloomberg (bloomberg\.com)$/,/^$/d'
             curl -s https://bpc-filter-proxy.wmailrelayb8d890.workers.dev | grep -iv "bloomberg\|##+js(trusted"
-            } > ./SourceLists/paywalls.txt
+            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/paywalls.txt
 
       - name: Build CNAMEs
         run: |            
           {
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_dataunlocker.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_a8net.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_plausible.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_tracedock.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_at-internet.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_adobe.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_acton.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_otto.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_commanders-act.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_ingenious-technologies.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_np6.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_criteo.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_oracle.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_ad-ebis.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_eulerian.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_keyade.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_lead-forensics.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_webtrekk.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_wizaly.txt
-            curl -s https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_specific_cname_branch.txt
+            curl -s https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_original_trackers.txt
+            curl -s https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_trackers.txt
+            curl -s https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_microsites.txt
+            curl -s https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_clickthroughs.txt
+            curl -s https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_ads.txt
               } > ./SourceLists/cname.txt
 
       - name: Push to repository
