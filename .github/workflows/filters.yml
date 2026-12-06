@@ -87,31 +87,31 @@ jobs:
       - name: Build EasyList Optimized
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/101_optimized.txt
+            curl -s https://filters.adtidy.org/extension/ublock/filters/101_optimized.txt
             echo ""
             curl -s https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt
             echo ""
             curl -s https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-ios-specific.txt
             echo ""
             curl -s https://raw.githubusercontent.com/liamengland1/miscfilters/master/amazonannoyances.txt
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easylist.txt
+            } > ./SourceLists/easylist.txt
 
       - name: Build EasyPrivacy
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/118_optimized.txt
+            curl -s https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt
             echo ""
             curl -s https://raw.githubusercontent.com/0xCUB3/wBlock/main/filters/ad-tracking-hosts.txt
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easyprivacy.txt
+            } > ./SourceLists/easyprivacy.txt
 
       - name: Build EasyCookie
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/122_optimized.txt
+            curl -s https://filters.adtidy.org/extension/ublock/filters/122_optimized.txt
             echo ""
-            curl -s https://filters.adtidy.org/ios/filters/207_optimized.txt
+            curl -s https://filters.adtidy.org/extension/ublock/filters/207_optimized.txt
             echo ""
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easycookie.txt
+            } > ./SourceLists/easycookie.txt
 
       - name: Build Scriptlets
         run: |              
@@ -133,7 +133,7 @@ jobs:
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/quick-fixes.min.txt
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/unbreak.min.txt
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_filters.txt 
+            } > ./SourceLists/ublock_filters.txt 
 
       - name: Build uBlock Privacy
         run: |              
@@ -141,7 +141,7 @@ jobs:
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/badware.min.txt
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_privacy.txt 
+            } > ./SourceLists/ublock_privacy.txt 
 
       - name: Build uBlock Annoyances
         run: |              
@@ -149,14 +149,14 @@ jobs:
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/annoyances.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/annoyances-cookies.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_annoyances.txt 
+            } > ./SourceLists/ublock_annoyances.txt 
 
       - name: Build Anti-paywall filters
         run: |              
           {
             # curl -s https://raw.githubusercontent.com/liamengland1/miscfilters/master/antipaywall.txt | sed '/^! Bloomberg (bloomberg\.com)$/,/^$/d'
             curl -s https://bpc-filter-proxy.wmailrelayb8d890.workers.dev | grep -iv "bloomberg\|##+js(trusted"
-            } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/paywalls.txt
+            } > ./SourceLists/paywalls.txt
 
       - name: Build CNAMEs
         run: |            
