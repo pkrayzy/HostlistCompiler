@@ -87,11 +87,7 @@ jobs:
       - name: Build EasyList Optimized
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/101_optimized.txt | grep -v "^bing\.com#"
-            echo ""
-            curl -s https://filters.adtidy.org/ios/filters/2_optimized.txt | grep -v "^bing\.com#"
-            echo ""
-            curl -s https://filters.adtidy.org/ios/filters/11_optimized.txt
+            curl -s https://filters.adtidy.org/ios/filters/101_optimized.txt
             echo ""
             curl -s https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt
             echo ""
@@ -103,14 +99,9 @@ jobs:
       - name: Build EasyPrivacy
         run: |             
           {
-            curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/general_url.txt
-            echo ""
             curl -s https://filters.adtidy.org/ios/filters/118_optimized.txt
             echo ""
             curl -s https://raw.githubusercontent.com/0xCUB3/wBlock/main/filters/ad-tracking-hosts.txt
-            echo ""
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/SpywareFilter/sections/general_extensions.txt 
             } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easyprivacy.txt
 
       - name: Build EasyCookie
@@ -120,12 +111,6 @@ jobs:
             echo ""
             curl -s https://filters.adtidy.org/ios/filters/207_optimized.txt
             echo ""
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/annoyances-cookies.txt
-            # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Cookies/sections/cookies_general.txt
-            # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Popups/sections/subscriptions_general.txt
-            # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Popups/sections/push-notifications_general.txt
-            # curl -s https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/AnnoyancesFilter/Popups/sections/popups_general.txt
-            # curl -s https://filters.adtidy.org/ios/filters/18_optimized.txt
             } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/easycookie.txt
 
       - name: Build Scriptlets
@@ -143,21 +128,19 @@ jobs:
       - name: Build uBlock filters
         run: |              
           {
-            # curl -s https://ublockorigin.github.io/uAssetsCDN/filters/filters-general.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'            
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/filters.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/filters.min.txt
             echo ""
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/ubol-filters.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/quick-fixes.min.txt
             echo ""
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/quick-fixes.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
-            # curl -s https://ublockorigin.github.io/uAssetsCDN/filters/unbreak.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/unbreak.min.txt
             } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_filters.txt 
 
       - name: Build uBlock Privacy
         run: |              
           {
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/badware.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt
             echo ""
-            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt | sed -E '/youtube\.com.*##\+js|##\+js.*youtube\.com/d'
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/badware.min.txt
             } | sed '/!#safari_cb_affinity/d; /^!+/d' > ./SourceLists/ublock_privacy.txt 
 
       - name: Build uBlock Annoyances
