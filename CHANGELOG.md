@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `RemoveModifiers` transformation now keeps a line that contains only
+  `@@` unchanged.
+- The `RemoveModifiers` transformation now removes `$frame` and
+  `$subdocument` from a blocking rule that also has `$document`, `$doc`, or
+  `$all`, so a rule such as `||example.org^$doc,frame` keeps its domain after
+  `Validate` runs. [#91]
 - Validation transformations now keep the `[Adblock Plus 2.0]` format header
   instead of counting it as a rule with invalid characters and removing it.
   [#91]
@@ -52,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that has no hostname, for example `0.0.0.0  # obsolete`, no longer stops
   the compilation. A line whose first token is not an IP address, for
   example `face example.org`, is no longer treated as an `/etc/hosts` line.
+- The `Deduplicate` transformation now keeps rules whose whole text is an
+  `Object.prototype` property name, for example `constructor` or `toString`.
 
 ### Security
 
