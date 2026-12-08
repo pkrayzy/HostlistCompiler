@@ -1,7 +1,7 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Mon, 07 Dec 2026 00:49:59 +0000
-! Diff-Path: ../patches/2026.12.7.200.patch#ublock-filters
+! Last modified: Mon, 07 Dec 2026 21:00:08 +0000
+! Diff-Path: ../patches/2026.12.8.255.patch#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/filters.txt ***
@@ -6605,7 +6605,7 @@ upfilesgo.com,upfiles.app,upfiles-urls.com##+js(aeld, click, shouldOpenPopUp)
 upfilesgo.com,upfiles.app,upfiles-urls.com##+js(set, blurred, false)
 upfilesgo.com,upfiles.app,upfiles-urls.com##+js(aeld, /blur|focus/)
 upfilesgo.com,upfiles.app,upfiles-urls.com##+js(trusted-set, document.visibilityState, json:"visible")
-upfilesgo.com,upfiles.app,upfiles-urls.com##+js(no-fetch-if, /scorecardresearch\.com|outbrain\.com|taboola\.com|criteo\.net|rubiconproject\.com|adform\.net|casalemedia\.com|adservice\.google\.com|adsboosters\.xyz|cleverwebserver\.com|orbsdiacle\.com|vaudona\.com/, , {"type": "opaque"})
+upfilesgo.com,upfiles.app,upfiles-urls.com##+js(no-fetch-if, /outbrain\.com|taboola\.com|criteo\.net|rubiconproject\.com|adform\.net|casalemedia\.com|adservice\.google\.com|adsboosters\.xyz|cleverwebserver\.com|orbsdiacle\.com|vaudona\.com|centratag\.com/, , {"type": "opaque"})
 upfilesgo.com##+js(set, vhit.detectAdblock, noopFunc)
 ||centratag.com^
 rentry.co##article:has(#download-your-archive-file)
@@ -7598,7 +7598,7 @@ pahe.ink##^script:min-text-length(50000)
 /^https?:\/\/[^\/]+\/[g-z][0-9a-z]{11}\/[0-9a-f]{10}(?:\.js)?$/$popup,frame,domain=pahe.plus|pahe.ink
 /^https?:\/\/refpa\d+\.com\//$all
 pahe.ink##+js(rmnt, script, /charCodeAt\(i\)\s*-\s*1\s*-\s*i\s*%\s*3/)
-pahe.ink##+js(aeld, , eat(ev))
+pahe.ink##+js(aeld, , (ev))
 pahe.ink##+js(aeld, click, run(e))
 pahe.ink##+js(aopw, onclick)
 pahe.ink##+js(aopw, onmousedown)
@@ -7608,34 +7608,39 @@ pahe.ink##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
 pahe.ink##+js(set, Event.prototype.ctrlKey, true)
 pahe.ink##+js(set, Element.prototype.closest, falseFunc)
 pahe.ink##+js(set, Event.prototype.isTrusted, false)
+pahe.ink##+js(rmnt, script, /pushState[\s\S]+popstate/)
+pahe.ink##+js(aeld, popstate)
+pahe.ink##+js(set, history.pushState, noopFunc)
 *$xhr,redirect-rule=nooptext,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 @@*$xhr,image,script,frame,stylesheet,1p,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 @@*$ghide,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
-/^https:\/\/[^\/]+\/[0-9a-z]{12}\/[^?#]+/$script,1p,important,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
+/^https:\/\/[^\/]+\/[0-9a-z]{6}[-_]?[0-9a-z]{6}\/[^?#]+/$script,1p,important,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 ! linegee.net,intercelestial.com,teknoasian.com##+js(aeld, DOMContentLoaded, onpopstate)
 pahe.plus##footer, .text-left, #link-view > [href], .box-main > [href]
 pahe.plus##+js(set, blurred, false)
+! Old Probably Dead
 pahe.plus##+js(aopr, app_vars.force_disable_adblock)
 pahe.plus##+js(aeld, /^(click|mousedown|mouseup|pointerdown|pointerup|touchstart|touchend)$/, /is.*Trusted/)
-pahe.plus##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
-pahe.plus##+js(trusted-override-element-method, HTMLAnchorElement.prototype.dispatchEvent, 'a[target="_blank"]')
-pahe.plus##+js(aeld, /^(?:pointerdown|touchstart|pointerup|touchend|mousedown|mouseup|click)$/, eat(ev))
-pahe.plus##+js(aopw, onclick)
-pahe.plus##+js(aopw, onmousedown)
+pahe.plus##+js(aeld, /^(?:pointerdown|touchstart|pointerup|touchend|mousedown|mouseup|click)$/, (ev))
 pahe.plus##[href*=".js"]
-! Will merge later
+pahe.plus,intercelestial.com##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
+pahe.plus,intercelestial.com##+js(trusted-override-element-method, HTMLAnchorElement.prototype.dispatchEvent, 'a[target="_blank"]')
+pahe.plus,intercelestial.com##+js(aopw, onclick)
+pahe.plus,intercelestial.com##+js(aopw, onmousedown)
 intercelestial.com##a[target="_blank"][style*="position"][rel]
-intercelestial.com##+js(aeld, , eat(ev))
+intercelestial.com##+js(aeld, , (ev))
 intercelestial.com##+js(aeld, click, run(e))
-intercelestial.com##+js(aopw, onclick)
-intercelestial.com##+js(aopw, onmousedown)
 intercelestial.com##+js(trusted-override-element-method, HTMLAnchorElement.prototype.dispatchEvent, 'a[target], a[target][style*="display: none;"]')
 intercelestial.com##+js(trusted-suppress-native-method, EventTarget.prototype.dispatchEvent, click|mousedown|pointerdown|touchstart, prevent)
-intercelestial.com##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
 intercelestial.com##+js(set, Event.prototype.ctrlKey, true)
-intercelestial.com##+js(set, Element.prototype.closest, falseFunc)
 intercelestial.com##+js(set, Event.prototype.isTrusted, false)
-! Merge
+! Old End
+pahe.plus,intercelestial.com##+js(trusted-override-element-method, EventTarget.prototype.dispatchEvent, a[target])
+pahe.plus,intercelestial.com##+js(trusted-override-element-method, HTMLElement.prototype.click, a[target])
+pahe.plus,intercelestial.com##+js(nowoif)
+pahe.plus,intercelestial.com##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore, EventTarget)
+pahe.plus,intercelestial.com##+js(aeld, /^(?:pointerdown|pointerup|touchstart|touchend|mousedown|mouseup|click)$/, , elements, window)
+pahe.plus,intercelestial.com##+js(rmnt, script, /\[3\x2c1\x2c4\x2c2\]\[j&3\]/)
 linegee.net,intercelestial.com,teknoasian.com##.right-sidebar.penci_sidebar.container,.penci-home-popular-posts.container,p,ul,li,[href*="s0-greate"],#sidebar,.post-pagination,.single-breadcrumb.penci-breadcrumb.container,.penci-move-title-above.post-image,#footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(nowoif)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[style*="display: block !important;"]:shadow([id])
@@ -7649,6 +7654,7 @@ intercelestial.com#@#+js(adjust-setTimeout, '', *, 0.1)
 ||adfractal.com^
 ||admediacore.com^
 ||antiadblockcore.org^
+||ardance.org^
 !#if cap_html_filtering
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##^script:has-text(/;break;case \$\.|adb_detected|AdBlockCheck/)
 !#else
@@ -9838,9 +9844,10 @@ divinedaolibrary.com,jaysbrickblog.com,mp1st.com,oricon.co.jp,uranai.nosv.org,ya
 oricon.co.jp##+js(rmnt, script, /\(async\(\)=>\{try\{(const|var)/)
 chloeting.com##+js(prevent-innerHTML, script, html-load.com)
 9gag.com,adrenaline.com.br,and-more.co,animalia.bio,astro-seek.com,augustacrime.com,autofrage.net,automobile-catalog.com,bab.la,babla.*,base64decode.org,boardingarea.com,buchstaben.com,businessua.com,calculatorsoup.com,canuckaudiomart.com,chloeting.com,collinsdictionary.com,computerfrage.net,convertcase.net,costcoinsider.com,crosswordsolver.com,culturequizz.com,daily.co.jp,daveockop.com,dict.cc,dictionary.cambridge.org,dictionnaire.lerobert.com,dnevnik.hr,doviz.com,egitim.net.tr,elnacional.cat,eponuda.com,euronews.com,exceljet.net,fandom.com,finanzfrage.net,football-ukraine.com,fossbytes.com,freemcserver.net,game8.jp,gamebanana.com,gamewith.jp,gerbeaud.com,gesundheitsfrage.net,gezondnu.nl,girlschannel.net,glianec.com,greenwichmeantime.com,gutefrage.net,happyinshape.com,hb-nippon.com,helpdeskgeek.com,higherorlowergame.com,hk01.com,hna.de,hochi.news,hollywoodlife.com,houseandgarden.co,index.hr,infinityfree.com,inverse.com,itavisen.no,km77.com,kreuzwortraetsel.de,kurashiru.com,latlong.net,ldoceonline.com,leckerschmecker.me,lejdd.fr,lettersolver.com,liveandletsfly.com,livescience.com,looopings.nl,lootlemon.com,mamastar.jp,merinfo.se,moin.de,motorbikecatalog.com,motorradfrage.net,motscroises.fr,mrexcel.com,myinstants.com,namemc.com,natalie.mu,nemzetisport.hu,neoseeker.com,netflixlife.com,newatlas.com,nextchessmove.com,nikkansports.com,nouvelobs.com,oeffnungszeitenbuch.de,omnicalculator.com,onlineradiobox.com,onemileatatime.com,optionsprofitcalculator.com,oraridiapertura24.it,oricon.co.jp,oxfordlearnersdictionaries.com,pakkotoisto.com,perezhilton.com,picrew.me,pinterpoin.com,pons.com,popdaily.com.tw,reisefrage.net,reverso.net,rotowire.com,saita-puls.com,satkurier.pl,scribd.com,singjupost.com,skinmc.net,slideshare.net,sms24.me,songfacts.com,sourceforge.net,sportlerfrage.net,the-crossword-solver.com,thefirearmblog.com,thelayoff.com,thetorquereport.com,thetruthaboutcars.com,thingiverse.com,timeful.app,torontosun.com,toyokeizai.net,travelingformiles.com,trilltrill.jp,tunebat.com,tvtv.ca,tvtv.us,ukaudiomart.com,upgradedhome.com,urbandictionary.com,urldecoder.org,usaudiomart.com,watchdocumentaries.com,weatherzone.com.au,welt.de,willyweather.*,winfuture.de,winteriscoming.net,word-grabber.com,wordfinderx.com,wordshake.com,worldjournal.com,woxikon.de,wykop.pl,zekamashi.net##+js(trusted-replace-argument, Element.prototype.setAttribute, 1, , condition, '/error-report|new Promise|;await new|:\[?window|&&window,|void 0\]|location\.href|void 0\|\|window|,window,|void 0,window|,window\]|\)\.join\(String\.fromCharCode|adShieldError/')
-9gag.com,aternos.org,automobile-catalog.com,base64decode.org,calculatorsoup.com,culturequizz.com,dictionary.cambridge.org,eponuda.com,euronews.com,fandom.com,gamebanana.com,getnews.jp,hb-nippon.com,index.hr,latlong.net,mamastar.jp,motorbikecatalog.com,myinstants.com,nlab.itmedia.co.jp,okuyami-information.com,optionsprofitcalculator.com,oxfordlearnersdictionaries.com,reverso.net,satkurier.pl,scribd.com,sms24.me,urldecoder.org,welt.de,worldjournal.com,wykop.pl##+js(ra, onerror, script[id][onerror], asap, quitAfter, 10)
+9gag.com,akinator.com,aternos.org,automobile-catalog.com,base64decode.org,calculatorsoup.com,culturequizz.com,dictionary.cambridge.org,eponuda.com,euronews.com,fandom.com,gamebanana.com,getnews.jp,hb-nippon.com,index.hr,latlong.net,mamastar.jp,motorbikecatalog.com,myinstants.com,nlab.itmedia.co.jp,okuyami-information.com,optionsprofitcalculator.com,oxfordlearnersdictionaries.com,reverso.net,satkurier.pl,scribd.com,sms24.me,urldecoder.org,welt.de,worldjournal.com,wykop.pl##+js(ra, onerror, script[id][onerror], asap, quitAfter, 10)
 akinator.com##+js(trusted-replace-argument, Element.prototype.setAttribute, 1, `json:"setTimeout((()=>{if(!location.pathname.startsWith('/game'))return;const t=document.getElementById('question-label');t&&(window.animation=lottie.loadAnimation({container:t,renderer:'svg',loop:!0,autoplay:!1,path:'/assets/animationsLottielab/gameDots.json'}))}),1e3);"`, condition, '/error-report|new Promise|;await new|:\[?window|&&window,|void 0\]|location\.href|void 0\|\|window|,window,|void 0,window|,window\]|\)\.join\(String\.fromCharCode|adShieldError/')
 akinator.com##+js(set, __cfRLUnblockHandlers, true)
+akinator.com##+js(rpnt, script, let sid;, 'window.animation=window.animation||lottie.loadAnimation({container:document.getElementById("question-label"),renderer:"svg",loop:!0,autoplay:!1,path:"\/assets\/animationsLottielab\/gameDots.json"});let sid;')
 huffpost.com##+js(set, disableAdShield, true)
 bloxd.io,minecraftskins.com,murlok.io,neopets.com##+js(noeval-if, page-kit.io)
 wikily.gg##+js(rmnt, script, nowprocket, excludes, self.__next)
@@ -9876,7 +9883,7 @@ buchstaben.com,nemzetisport.hu##^script:has-text(() => eval)
 9gag.com,adrenaline.com.br,automobile-catalog.com,calculatorsoup.com,culturequizz.com,dictionary.cambridge.org,eponuda.com,euronews.com,fandom.com,game8.jp,gerbeaud.com,gutefrage.net,latlong.net,motorbikecatalog.com,myinstants.com,namemc.com,nikkansports.com,onemileatatime.com,optionsprofitcalculator.com,oxfordlearnersdictionaries.com,satkurier.pl,thetorquereport.com,urbandictionary.com,welt.de,wordshake.com,wykop.pl##^script:has-text(/:\[?window,/)
 mamastar.jp##^script:has-text(: window,)
 km77.com##^script:has-text(await new Promise)
-km77.com,onlineradiobox.com,timeful.app,willyweather.*##^script:has-text(&&window,)
+akinator.com,km77.com,onlineradiobox.com,timeful.app,willyweather.*##^script:has-text(&&window,)
 automobile-catalog.com,hna.de,index.hr,motorbikecatalog.com,skinmc.net##^script:has-text(,window])
 9gag.com,1000rr.net,animalia.bio,daveockop.com,doviz.com,looopings.nl,pakkotoisto.com,worldjournal.com##^script:has-text(void 0||window,)
 greenwichmeantime.com,higherorlowergame.com,mamastar.jp##^script:has-text(void 0 || window,)
@@ -10005,7 +10012,7 @@ buchstaben.com,nemzetisport.hu##+js(rmnt, script, () => eval)
 9gag.com,adrenaline.com.br,automobile-catalog.com,calculatorsoup.com,culturequizz.com,dictionary.cambridge.org,eponuda.com,euronews.com,fandom.com,game8.jp,gerbeaud.com,gutefrage.net,latlong.net,motorbikecatalog.com,myinstants.com,namemc.com,nikkansports.com,onemileatatime.com,optionsprofitcalculator.com,oxfordlearnersdictionaries.com,satkurier.pl,thetorquereport.com,urbandictionary.com,welt.de,wordshake.com,wykop.pl##+js(rmnt, script, '/:\[?window,/')
 mamastar.jp##+js(rmnt, script, : window\,)
 km77.com##+js(rmnt, script, await new Promise)
-km77.com,onlineradiobox.com,timeful.app,willyweather.*##+js(rmnt, script, &&window\,)
+akinator.com,km77.com,onlineradiobox.com,timeful.app,willyweather.*##+js(rmnt, script, &&window\,)
 automobile-catalog.com,hna.de,index.hr,motorbikecatalog.com,skinmc.net##+js(rmnt, script, \,window])
 9gag.com,1000rr.net,animalia.bio,daveockop.com,doviz.com,looopings.nl,pakkotoisto.com,worldjournal.com##+js(rmnt, script, void 0||window\,)
 greenwichmeantime.com,higherorlowergame.com,mamastar.jp##+js(rmnt, script, void 0 || window\,)
@@ -24428,7 +24435,7 @@ manhwaclub.net##.adult-content.censored .main-col .c-page__content:style(opacity
 fc2stream.tv,mycloudz.cc##+js(acs, document.createElement, window.open)
 veronica.uk,mycloudz.cc##div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:"]
 mycloudz.cc##+js(acs, $, window.open)
-mycloudz.cc##+js(nowoif)
+javhd.today,mycloudz.cc##+js(nowoif)
 ||mycloudz.cc/assets/jquery/ev1.js
 thehealthsite.com##+js(acs, EventTarget.prototype.addEventListener, onerror)
 thehealthsite.com##.adBlocker-lightbox
@@ -26160,6 +26167,7 @@ wasmarcade.com##+js(nowoif, _blank)
 ||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=noop.js:10,domain=zeta-ai.io
 ||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js$script,redirect=noop.js,domain=zeta-ai.io
 zeta-ai.io##+js(set, googletag._loaded_, true)
+zeta-ai.io##+js(set, googletag.pubadsReady, true)
 imgtag.co.kr##+js(nosiif, adsbygoogle)
 imgtag.co.kr##.en-pt--ad
 imgtag.co.kr##.itgp-ad
@@ -26239,11 +26247,14 @@ anobii.com##+js(aost, ResizeObserver, checkBait)
 cracked-games.org##+js(nowoif)
 cracked-games.org##+js(rmnt, script, .offsetHeight)
 ||polybuzz.ai/api/ad/
+hesgoal.ltd,hesgoal.wiki##+js(rmnt, script, .offsetHeight)
+||qzzfaxvnzi.com^
+||vjopuvukfukqub.com^
 
 ! Title: uBlock filters – Quick fixes
 ! Expires: 12 hours
 ! Last modified: Sat, 05 Dec 2026 23:49:34 +0000
-! Diff-Path: ../patches/2026.12.7.200.patch#ublock-quick-fixes
+! Diff-Path: ../patches/2026.12.8.255.patch#ublock-quick-fixes
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/quick-fixes.txt ***
@@ -26695,7 +26706,7 @@ momon-ga.com#@#.pop--excl:has(div[id*="_ad"])
 ! Title: uBlock filters – Unbreak
 ! Expires: 5 days
 ! Last modified: Sun, 29 Nov 2026 14:20:31 +0000
-! Diff-Path: ../patches/2026.12.7.200.patch#ublock-unbreak
+! Diff-Path: ../patches/2026.12.8.255.patch#ublock-unbreak
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/unbreak.txt ***
