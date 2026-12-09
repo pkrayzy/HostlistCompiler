@@ -3,7 +3,7 @@
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
-! Last modified: 2026-12-08T12:42:23.806Z
+! Last modified: 2026-12-09T14:03:14.805Z
 !
 ! Compiled by @adguard/hostlist-compiler v0.0.0
 !
@@ -7219,6 +7219,8 @@ pahe.ink##+js(set, history.pushState, noopFunc)
 @@*$xhr,image,script,frame,stylesheet,1p,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 @@*$ghide,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 /^https:\/\/[^\/]+\/[0-9a-z]{6}[-_]?[0-9a-z]{6}\/[^?#]+/$script,1p,important,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
+/^https:\/\/[^\/]+\/(?!wp-content\/|wp-includes\/|cdn-cgi\/)[^?#]+/$script,1p,important,domain=intercelestial.com
+/^https:\/\/[^\/]+\/(?!js\/|cloud_theme\/|cdn-cgi\/)[^?#]+/$script,1p,important,domain=pahe.plus
 pahe.plus##footer, .text-left, #link-view > [href], .box-main > [href]
 pahe.plus##+js(set, blurred, false)
 pahe.plus##+js(aopr, app_vars.force_disable_adblock)
@@ -7242,6 +7244,10 @@ pahe.plus,intercelestial.com##+js(nowoif)
 pahe.plus,intercelestial.com##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore, EventTarget)
 pahe.plus,intercelestial.com##+js(aeld, /^(?:pointerdown|pointerup|touchstart|touchend|mousedown|mouseup|click)$/, , elements, window)
 pahe.plus,intercelestial.com##+js(rmnt, script, /\[3\x2c1\x2c4\x2c2\]\[j&3\]/)
+pahe.plus,intercelestial.com##+js(trusted-suppress-native-method, Document.prototype.createElement, /^area$/, prevent)
+pahe.plus,intercelestial.com##+js(aopr, HTMLAreaElement.prototype.href)
+pahe.plus,intercelestial.com##+js(aopr, HTMLIFrameElement.prototype.contentDocument)
+pahe.plus,intercelestial.com##+js(aeld, /^(?:pointerdown|pointerup|touchstart|touchend|mousedown|mouseup|click)$/, native code)
 linegee.net,intercelestial.com,teknoasian.com##.right-sidebar.penci_sidebar.container,.penci-home-popular-posts.container,p,ul,li,[href*="s0-greate"],#sidebar,.post-pagination,.single-breadcrumb.penci-breadcrumb.container,.penci-move-title-above.post-image,#footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(nowoif)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[style*="display: block !important;"]:shadow([id])
@@ -7250,6 +7256,12 @@ linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(set, navigator.user
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(acs, atob, /__|aHR/)
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfractal.com"]
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
+/^https:\/\/[^\/]+\/[^?#]*~[^?#\/]*(?:[?#]|$)/$script,1p,important,domain=intercelestial.com
+/^https:\/\/[^\/]+\/[^\/?#]+\/res\//$script,1p,important,domain=intercelestial.com|pahe.plus
+intercelestial.com##^script[src*="~"]
+intercelestial.com,pahe.plus##^script[src*="/res/"]
+intercelestial.com,pahe.plus##^script[onerror*="iatserver"]
+intercelestial.com,pahe.plus##^script:has-text(/window\.__(?:s[a-z0-9]*|p[0-9]+)=/)
 intercelestial.com#@#+js(adjust-setTimeout, '', *, 0.1)
 ||admediacore.com^
 ||antiadblockcore.org^
@@ -7265,7 +7277,7 @@ aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(set, blurred, false)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rpnt, script, offsetHeight, offsetHeight+100)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##a[href][target="_blank"]
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##.td-post-template-default.td-container, .banner-inner
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##[style*="display: block !important;"]:shadow([id])
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##section:has(button[style*="border-radius"][style*="transition"])
 financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com,loanbixby.com,ensuretips.com##+js(nowoif)
 financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com,loanbixby.com,ensuretips.com##+js(nano-sib, /countdown--|getElementById/, *, 0.001)
 financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com,loanbixby.com,ensuretips.com##+js(nano-stb, getElementById, *, 0.001)
@@ -7274,8 +7286,7 @@ financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com
 ||aii.sh/webroot/cloud_theme/img/downloadbaner.png
 @@*$ghide,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 @@.js$xhr,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-$script,1p,replace=/\['ok'\]=!!\[\]/['ok']=![]/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-$script,1p,replace=/^[\s\S]+?(?=\/\*! jQuery v[^\n]*\n!function\([^)]*\)\{"use strict";"object"==typeof module)//,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com|linegee.net|pahe.plus|pahe.ink
+$script,1p,replace=/\'[a-zA-Z0-9]{14}\'/'f'/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 *$script,xhr,3p,denyallow=ahcdn.com|ampproject.org|arc.io|b-cdn.net|blogger.com|bootstrapcdn.com|bunnycdn.ru|bytecdntp.com|cackle.me|chatango.com|cloudflare.com|cloudflare.net|cloudflarestorage.com|consentframework.com|disqus.com|disquscdn.com|dmca.com|doodcdn.io|ebacdn.com|facebook.com|facebook.net|fastcomments.com|fastly.net|fastlylb.net|fbcdn.net|fluidplayer.com|fontawesome.com|github.io|google.com|googleapis.com|graphcomment.com|gstatic.com|h-cdn.com|hcaptcha.com|hwcdn.net|ilfcdn.li|instagram.com|intensedebate.com|jquery.com|jsdelivr.net|jwpcdn.com|jwplatform.com|jwpsrv.com|linkvertise.com|media-amazon.com|media-imdb.com|pinterest.com|plyr.io|rabbitstream.net|recaptcha.net|rsc.cdn77.org|sharecast.ws|sharethis.com|shrink.pe|statically.io|staticfile.org|tawk.to|twimg.com|twitter.com|ulogin.ru|unpkg.com|userapi.com|vidazoo.com|vixcloud.co|vk.com|vuukle.com|wp.com|x.com|yastatic.net|youtube.com|ytimg.com|zdassets.com|zencdn.net,domain=everia.club|files.im|filmpornofrancais.fr|gamesmountain.com|mangaplus.shueisha.tv|moredesi.com|nkiri.com|onlyfullporn.video|shueisharaw.tv|vjav.*
 /^https?:\/\/(?:www\.|[0-9a-z]{7,10}\.)?[-0-9a-z]{5,}\.(?:com|org)\/\/?(?:[0-9a-z]{2}\/){2,3}[0-9a-f]{32}\.js/$script,xhr,3p,redirect=noop.js
 /^https:\/\/[-a-z]{8,}\.com\/[f-j][-0-9A-Z_a-z]{2,}\/[0-9A-Za-z][-\/0-9A-Z_a-z]{115,132}$/$script,xhr,3p,match-case,to=com,method=get,header=X-Request-ID:/^[0-9a-f]{32}$/
@@ -7290,6 +7301,7 @@ play.xpass.top##+js(acs, document.createElement, document.head||)
 /\/[0-9a-f]{32}\.js/$script,xhr,3p,to=com,from=bembed.net|embedv.net|listeamed.net|moflix-stream.day|moflix-stream.fans|v6embed.xyz|vid-guard.com
 /\.\d{1,2}\.[0-9a-f]{32}\.js$/$script,3p,match-case,to=js.txxx.tube
 /^https:\/\/[a-z]{5,}-[a-z]{5,}\.space\/[a-z0-9]{6,8}\.js$/$script,3p,to=space,replace=/^function a0_0x.+//
+/^https:\/\/[a-z]{5,}-[a-z]{5,}\.[a-z]{4,}-[a-z]{4,}-cdn-\d{2}\.workers\.dev\/[0-9a-z]{6,8}(?:-[0-9a-z]{3,8})*\.js$/$script,3p,to=workers.dev,replace=/^function a0_0x.+//
 .js|$script,3p,to=~ai|~au|~be|~br|~cc|~ch|~cz|~es|~fr|~de|~dk|~hr|~io|~jp|~nl|~pl|~ru|~tr|~tw|~tv|~uk|~edu|~gov|~net|~media|~co.jp|~co.uk|~com.au|~com.br|~org.au|~ampproject.org|~amazonaws.com|~app-mind.com|~apple.com|~awswaf.com|~bootstrapcdn.com|~cloudflare.com|~cookiebot.com|~cookielaw.org|~dailymotion.com|~disqus.com|~facebook.com|~global-roam.com|~google.com|~googleapis.com|~gstatic.com|~inmobi.com|~instagram.com|~jquery.com|~jwpcdn.com|~jwplatform.com|~jwplayer.com|~mdeianet.com|~musixmatch.com|~myshoptet.com|~onesignal.com|~onetrust.com|~paypal.com|~paypalobjects.com|~powerbeans-ai.com|~primis.tech|~privacy-center.org|~privacy-mgmt.com|~recurly.com|~tiktok.com|~tinypass.com|~twitter.com|~uservoice.com|~wp.com|~x.com|~youtube.com|~yumpu.com|~pinterest.com,from=chartgo.com|chessgames.com|musicity.gr|safood.tw|sarkisozleri.bbs.tr|sqlservertutorial.net|javascripttutorial.net|oracletutorial.com|ieltsforfree.com|manutd.one|pufikhomes.com|racingsportscars.com
 @@||adunblock1.static-cloudflare.workers.dev/sidead.js|$script,3p
 @@||adunblock1.static-cloudflare.workers.dev/show_ad.js|$script,3p
@@ -7301,7 +7313,6 @@ play.xpass.top##+js(acs, document.createElement, document.head||)
 ||increase-rev.*.workers.dev^
 ||orbit-tile.river-pine-cdn-*.workers.dev^
 ||orbit-tile.ridge-linen-cdn-*.workers.dev^
-||maple-grid.quiet-amber-cdn-63.workers.dev^
 ||maple-grid.quartz-meadow-cdn-*.workers.dev^
 ||ember-relay.quartz-meadow-cdn-79.workers.dev^
 ||tidal-fern.quartz-meadow-cdn-79.workers.dev^
@@ -8174,7 +8185,7 @@ french-stream.*###banning
 aagmaal.*##+js(rpnt, script, break;case $.)
 ||linkspop.xyz^$csp=script-src 'self'
 ||y2mate.*/themes/js/pn.js
-18comic.vip,18comic-gquu.vip,18jav.tv,adictox.com,anchira.to,animefire.io,animeworld.ac,anizm.net,anonmp4.help,archivebate.*,asiaon.*,asianporn.li,asiaontop.com,asmr18.fans,b-hentai.com,balbums.st,batcave.biz,bebasbokep.online,bokepsin.in.net,bos21.site,bunkrr.*,camslib.com,cat3movie.org,cdn1.site,celebritydeeplink.com,comohoy.com,cyberdrop.me,daftporn.com,daftsex.net,datawav.club,dciuu.*,ddd-smart.net,desihub.sh,depvailon.com,desifakes.com,dvdgayonline.com,easyvidplayer.com,embedseek.online,fapeza.com,fapfappy.com,filester.*,g-streaming.com,gelbooru.com,gosbagotui.com,hhkungfu.*,hentai2read.com,hentai2w.com,hentaicube.*,hentaipaw.com,hitomi.la,homemoviestube.com,hornyhill.*,imgbox.com,imx.to,japaneseholes.com,jav-fun.cc,jav.direct,jav.si,javboys.com,javbraze.com,javdoe.sh,javfan.one,javfc2.xyz,javfor.tv,javhat.tv,javhd.*,javhdz.today,javlab.net,javideo.net,javmenu.com,javmeta.com,javmix.tv,javpas.com,javplayer.com,javseen.tv,javtiful.com,javx357.com,jmanga.*,jpg6.su,klmanga.*,komikmanhwa.me,leaktube.net,livecamrips.to,lovingsiren.com,luluvdoo.com,luluvids.top,madouqu.com,manga1001.*,mangabats.com,mangago.me,mangakakalot.gg,mangakakalove.com,mangakoma.ac,manganato.gg,mangaraw.*,mangarawjp.*,masahub2.com,momon-ga.com,movieffm.net,muchohentai.com,myvidplay.com,natomanga.com,nekopoi.*,nelomanga.*,netfapx.com,niyaniya.*,nlcosplay.com,nontonhentai.net,novelcrow.com,nsfwr34.com,nsfwyoutube.com,nudogram.com,nukibooks.com,nyahentai.*,oubghas.xyz,paipancon.com,pawchive.pw,pemersatu.link,phimlongtieng.net,player4me.online,play.playkrx18.site,poapan.xyz,popjav.in,odporn.com,porn4fans.com,pornslash.com,porntin.com,qmh.sex,rawkuma.net,rpmplay.online,rule34.xyz,rule34vault.com,savefiles.com,sendvid.com,sexdicted.com,shikotch.in,shinshi-manga.net,simpcity.*,spoilerplus.tv,stream18.net,streamfile.net,streamhls.to,streampoi.com,streamvid.dev,sxyprn.*,syosetu.*,taboodude.com,taxi69.com,teenager365.to,thefappening.pro,thefappeningblog.com,thotchicks.com,tojav.net,traingon.top,turbo.cr,turbovid.*,twitchnosub.com,upload18.com,upns.online,ups2up.fun,vegamoviese.*,veronica.uk,vidaraa.cc,vidara.so,vidara.to,vide0.net,videplay.us,vids.st,vipserije.com,watchhentai.net,x-fetish.tube,x-tg.tube,x-x-x.video,xanimeporn.com,xxgasm.com,xxxfree.watch,xxxpicss.com,youwatch.monster##+js(acs, WebAssembly, atob)
+18comic.vip,18comic-gquu.vip,18jav.tv,adictox.com,anchira.to,animefire.io,animeworld.ac,anizm.net,anonmp4.help,archivebate.*,asiaon.*,asianporn.li,asiaontop.com,asmr18.fans,b-hentai.com,balbums.st,batcave.biz,bebasbokep.online,bokepsin.in.net,bos21.site,bunkrr.*,camslib.com,cat3movie.org,cdn1.site,celebritydeeplink.com,comohoy.com,cyberdrop.me,daftporn.com,daftsex.net,datawav.club,dciuu.*,ddd-smart.net,desihub.sh,depvailon.com,desifakes.com,dvdgayonline.com,easyvidplayer.com,embedseek.online,fapeza.com,fapfappy.com,filester.*,g-streaming.com,gelbooru.com,gosbagotui.com,hhkungfu.*,hentai2read.com,hentai2w.com,hentaicube.*,hentaipaw.com,hitomi.la,homemoviestube.com,hornyhill.*,imgbox.com,imx.to,japaneseholes.com,jav-fun.cc,jav.direct,jav.si,javboys.com,javbraze.com,javdoe.sh,javfan.one,javfc2.xyz,javfor.tv,javhat.tv,javhd.*,javhdz.today,javlab.net,javideo.net,javmenu.com,javmeta.com,javmix.tv,javpas.com,javplayer.com,javseen.tv,javtiful.com,javx357.com,jmanga.*,jpg6.su,klmanga.*,komikmanhwa.me,leaktube.net,livecamrips.to,lovingsiren.com,luluvdoo.com,luluvids.top,madouqu.com,manga1001.*,mangabats.com,mangago.me,mangakakalot.gg,mangakakalove.com,mangakoma.ac,manganato.gg,mangaraw.*,mangarawjp.*,masahub2.com,momon-ga.la,movieffm.net,muchohentai.com,myvidplay.com,natomanga.com,nekopoi.*,nelomanga.*,netfapx.com,niyaniya.*,nlcosplay.com,nontonhentai.net,novelcrow.com,nsfwr34.com,nsfwyoutube.com,nudogram.com,nukibooks.com,nyahentai.*,oubghas.xyz,paipancon.com,pawchive.pw,pemersatu.link,phimlongtieng.net,player4me.online,play.playkrx18.site,poapan.xyz,popjav.in,odporn.com,porn4fans.com,pornslash.com,porntin.com,qmh.sex,rawkuma.net,rpmplay.online,rule34.xyz,rule34vault.com,savefiles.com,sendvid.com,sexdicted.com,shikotch.in,shinshi-manga.net,simpcity.*,spoilerplus.tv,stream18.net,streamfile.net,streamhls.to,streampoi.com,streamvid.dev,sxyprn.*,syosetu.*,taboodude.com,taxi69.com,teenager365.to,thefappening.pro,thefappeningblog.com,thotchicks.com,tojav.net,traingon.top,turbo.cr,turbovid.*,twitchnosub.com,upload18.com,upns.online,ups2up.fun,vegamoviese.*,veronica.uk,vidaraa.cc,vidara.so,vidara.to,vide0.net,videplay.us,vids.st,vipserije.com,watchhentai.net,x-fetish.tube,x-tg.tube,x-x-x.video,xanimeporn.com,xxgasm.com,xxxfree.watch,xxxpicss.com,youwatch.monster##+js(acs, WebAssembly, atob)
 2tencb.*,filmisub.cc##+js(acs, WebAssembly, atob, /^data:/)
 filmisub.cc##+js(aeld, DOMContentLoaded, window.open)
 twihub.net##+js(trusted-suppress-native-method, Document.prototype.createElement, '"script"', prevent, _app/immutable/chunks/)
@@ -8661,7 +8672,7 @@ bikerumor.com,explorersweb.com,gearjunkie.com,irunfar.com,packhacker.com,switchb
 bikerumor.com,explorersweb.com,gearjunkie.com,irunfar.com,packhacker.com,switchbacktravel.com,theinertia.com,wildsnow.com##+js(trusted-replace-argument, Element.prototype.setAttribute, 1, , condition, '/error-report|new Promise|;await new|:\[?window|&&window,|void 0\]|location\.href|void 0\|\|window|,window,|void 0,window|,window\]|\)\.join\(String\.fromCharCode|adShieldError/')
 autotrader.pl,avanti24.pl,chillizet.pl,coworkingczerska.pl,czterykaty.pl,edziecko.pl,g.pl,gazeta.pl,haps.pl,komunikaty.pl,magazyn-kuchnia.pl,meloradio.pl,moto.pl,planeta.pl,plotek.pl,publio.pl,radiopogoda.pl,radiozet.pl,sciagnij.pl,sport.pl,tokfm.pl,tuba.pl,wyborcza.biz,wyborcza.pl,wysokieobcasy.pl,zakupy-czterykaty.pl##+js(trusted-replace-argument, Element.prototype.setAttribute, 1, , condition, '/error-report|new Promise|;await new|:\[?window|&&window,|void 0\]|location\.href|void 0\|\|window|,window,|void 0,window|,window\]|\)\.join\(String\.fromCharCode|adShieldError/')
 autotrader.pl,avanti24.pl,chillizet.pl,coworkingczerska.pl,czterykaty.pl,edziecko.pl,g.pl,gazeta.pl,haps.pl,komunikaty.pl,magazyn-kuchnia.pl,meloradio.pl,moto.pl,planeta.pl,plotek.pl,publio.pl,radiopogoda.pl,radiozet.pl,sciagnij.pl,sport.pl,tokfm.pl,tuba.pl,wyborcza.biz,wyborcza.pl,wysokieobcasy.pl,zakupy-czterykaty.pl##+js(ra, onerror, script[id][onerror], asap, quitAfter, 10)
-birminghammail.co.uk,business-live.co.uk,cambridge-news.co.uk,chroniclelive.co.uk,cornwalllive.com,dailypost.co.uk,dailystar.co.uk,derbytelegraph.co.uk,devonlive.com,edinburghlive.co.uk,essexlive.news,examinerlive.co.uk,gazettelive.co.uk,getsurrey.co.uk,glasgowlive.co.uk,grimsbytelegraph.co.uk,irishstar.com,kentlive.news,leeds-live.co.uk,leicestermercury.co.uk,liverpoolecho.co.uk,mirror.co.uk,mylondon.news,ok.co.uk,plymouthherald.co.uk,rsvplive.ie,scottishdailyexpress.co.uk,somersetlive.co.uk,stokesentinel.co.uk,themirror.com,walesonline.co.uk##+js(rmnt, script, nowprocket, excludes, self.__next)
+birminghammail.co.uk,business-live.co.uk,cambridge-news.co.uk,chroniclelive.co.uk,cornwalllive.com,dailypost.co.uk,dailystar.co.uk,derbytelegraph.co.uk,devonlive.com,edinburghlive.co.uk,essexlive.news,examinerlive.co.uk,gazettelive.co.uk,getsurrey.co.uk,glasgowlive.co.uk,grimsbytelegraph.co.uk,irishstar.com,kentlive.news,leeds-live.co.uk,leicestermercury.co.uk,liverpoolecho.co.uk,manchestereveningnews.co.uk,mirror.co.uk,mylondon.news,ok.co.uk,plymouthherald.co.uk,rsvplive.ie,scottishdailyexpress.co.uk,somersetlive.co.uk,stokesentinel.co.uk,themirror.com,walesonline.co.uk##+js(rmnt, script, nowprocket, excludes, self.__next)
 afropunk.com,beautycon.com,essence.com,essencestudios.com,naturallycurly.com,refinery29.com##+js(rmnt, script, adshield)
 ://*/*/*/$script,3p,to=~ai|~au|~be|~br|~ch|~cz|~es|~fr|~de|~dk|~hr|~io|~jp|~nl|~pl|~ru|~tv|~uk|~edu|~gov|~net|~media|~co.jp|~co.uk|~com.au|~com.br|~org.au|~ampproject.org|~amazonaws.com|~app-mind.com|~apple.com|~awswaf.com|~bigbrain.gg|~bootstrapcdn.com|~cdn-apple.com|~cloudflare.com|~cookiebot.com|~cookielaw.org|~dailymotion.com|~disqus.com|~facebook.com|~global-roam.com|~google.com|~googleapis.com|~gstatic.com|~inmobi.com|~instagram.com|~jquery.com|~jwpcdn.com|~jwplatform.com|~jwplayer.com|~musixmatch.com|~myshoptet.com|~onesignal.com|~onetrust.com|~paypal.com|~paypalobjects.com|~powerbeans-ai.com|~primis.tech|~privacy-center.org|~privacy-mgmt.com|~recurly.com|~spot.im|~tiktok.com|~tinypass.com|~twitter.com|~uservoice.com|~wp.com|~x.com|~youtube.com|~yumpu.com,from=artforum.com|artnews.com|atxtv.co|bgr.com|billboard.com|deadline.com|dickclark.com|footwearnews.com|goldderby.com|hollywoodreporter.com|indiewire.com|la3c.com|luminatedata.com|robbreport.com|rollingstone.com|shemedia.com|sourcingjournal.com|sportico.com|spy.com|sxsw.com|tvline.com|variety.com|vibe.com|wwd.com
 artforum.com,artnews.com,atxtv.co,bgr.com,billboard.com,deadline.com,dickclark.com,footwearnews.com,goldderby.com,hollywoodreporter.com,indiewire.com,la3c.com,luminatedata.com,robbreport.com,rollingstone.com,shemedia.com,sourcingjournal.com,sportico.com,spy.com,sxsw.com,tvline.com,variety.com,vibe.com,wwd.com##+js(trusted-replace-argument, Element.prototype.setAttribute, 1, , condition, '/error-report|new Promise|;await new|:\[?window|&&window,|void 0\]|location\.href|void 0\|\|window|,window,|void 0,window|,window\]|\)\.join\(String\.fromCharCode|adShieldError/')
@@ -10203,8 +10214,10 @@ uploadraja.com##a[href^="https://so-gr3at3.com/"]
 stgeorgeutah.com##.main-top-ad
 @@||distro.tv^$ghide
 lookimg.com##+js(nosiif, visibility, 1000)
-yellowbridge.com##+js(nostif, blocker)
+yellowbridge.com##+js(nostif, /blocker|"!=I&&/)
 yellowbridge.com##+js(set, isContentBlocked, falseFunc)
+yellowbridge.com##[id^="div-gpt-ad-"]
+yellowbridge.com##.adsbygoogle
 ||adxcel.com^
 ||akamaized.net/audio/$media,redirect=noop-1s.mp4:10,from=open.spotify.com
 ||scdn.co/audio/$media,redirect=noop-1s.mp4:10,domain=open.spotify.com
@@ -13290,6 +13303,8 @@ pinterest.com##+js(json-edit, ..data.*[?.is_promoted==true])
 pinterest.com##+js(json-edit, ..data.*[?.recommendation_reason.reason=="PROMOTED_PIN"])
 pinterest.com##+js(json-edit, ..data.*[?..is_first_party_ad_personalization_enabled])
 pinterest.com##+js(edit-inbound-object, Object.defineProperty, 2, .value.*[?.is_promoted==true])
+pinterest.com##+js(trusted-replace-outbound-text, TextDecoder.prototype.decode, /^\{.*?"ad_data":\{.+?"creative_type":.+?"is_promoted":true.+\}\s*$/)
+pinterest.com##+js(trusted-replace-outbound-text, TextDecoder.prototype.decode, /^\{.*?"is_promoted":true.+?"ad_data":\{.+?"creative_type":.+\}\s*$/)
 @@||pinterest.com^$ghide
 distrowatch.org##[href*="3cx"]:upward(tbody)
 distrowatch.org##[href^="https://pbxinaflash.com/"]
@@ -15175,9 +15190,11 @@ chip.de##.ad-listing
 chip.de##.product__top-aside
 chip.de##.avast-box
 chip.de##.ae-banner
+chip.de##.Hor-0
 chip.de##.RUC-DownloadButton-Wrap:has(> span:has-text(/^ANZEIGE$/))
-chip.de##div:not([id], [class]):has(> div:only-child > div:only-child > a[href^="https://www.chip.de/test-kaufberatung/"]:only-child > img[src^="https://quadro.burda-forward.de/"]:only-child)
-chip.de##div:not([id], [class]):has(> div:only-child > a[href^="https://www.chip.de/test-kaufberatung/"]:only-child > img[src^="https://quadro.burda-forward.de/"]:only-child)
+chip.de##.Grid-Wrapper > div:not([id], [class]):has(> div > a[href^="https://www.chip.de/ratgeber/software/"] > span > img[src^="https://quadro.burda-forward.de/"][alt=""]:only-child)
+chip.de##div:not([id], [class]):has(> a[href^="https://www.chip.de/news/auto-fahrrad/"]:only-child > span > img[src^="https://quadro.burda-forward.de/"][alt=""]:only-child)
+chip.de##div:not([id], [class]):has(> a[href^="https://www.chip.de/news/auto-fahrrad/"]:only-child > span > span > img[src^="https://quadro.burda-forward.de/"][alt=""]:only-child)
 www.chip.de##+js(rmnt, script, /\(\'[a-zA-Z]+\'\, [0-9]{3}\)\]\) \{/)
 www.chip.de##+js(rmnt, script, /\"\,\"clickp\"\:\"[0-9]{1\,2}\"/)
 ||nah-versorger.de^$3p
@@ -17459,10 +17476,10 @@ twitter.com,x.com,~platform.twitter.com##+js(json-prune-xhr-response, data.threa
 twitter.com,x.com,~platform.twitter.com##+js(json-prune-xhr-response, data.user.result.timeline_v2.timeline.instructions.[].entries.[-].content.itemContent.promotedMetadata, , propsToMatch, url:/UserTweets)
 twitter.com,x.com,~platform.twitter.com##+js(json-prune-xhr-response, data.immersiveMedia.timeline.instructions.[].entries.[-].content.itemContent.promotedMetadata, , propsToMatch, url:/ImmersiveMedia)
 x.com##article[data-testid="tweet"] a[href^="https://linkneverdiel.com"]
-twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.*.home_timeline_urt.instructions.[].entries.[-].content.content.promotion, , propsToMatch, /Home)
-twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion, , propsToMatch, /TweetDetail)
-twitter.com,x.com,~platform.twitter.com##+js(json-prune, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion)
-twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion, , propsToMatch, /Search)
+twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.*.home_timeline_urt.instructions.[].entries.[-].content.content.promotedMetadata, , propsToMatch, /Home)
+twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata, , propsToMatch, /TweetDetail)
+twitter.com,x.com,~platform.twitter.com##+js(json-prune, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata)
+twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotedMetadata, , propsToMatch, /Search)
 jornadaperfecta.com##+js(rmnt, script, ad-block-activated)
 greentumble.com##.cp-module
 greentumble.com##html:style(overflow: auto !important)
@@ -27561,7 +27578,6 @@ xhamster.com##+js(no-fetch-if, /hpyjmp|marzaent/)
 cnn.com,play.discoveryplus.com,play.hbomax.com##+js(no-xhr-if, brightline.tv)
 cnn.com,play.discoveryplus.com,play.hbomax.com##+js(no-fetch-if, litix.io)
 m.economictimes.com##+js(nosiif, _grx)
-||01net.com/telecharger/$doc
 ||flexytalk.net^
 ||vlc.de^$doc
 ||audacity.de^$doc
@@ -30406,7 +30422,6 @@ darumasushiantofagasta.cl##+js(aost, Function, /bxslider|wow/)
 /^https:\/\/[-a-z]{9,}\.net\/embed\/[a-f0-9]{16}\?embed=1&host=/$frame,3p,match-case,to=net
 ||way-to-ai.com^$all
 /checking?domain=*&captchashowed=$xhr,3p
-||ikeymate.co.nz^$all
 ||59na.com^$all
 ##body > .cf-page-wrap
 ||third-party.com^$all
@@ -33291,8 +33306,8 @@ fiio.com##.w-slide div[ctype="text"]:style(cursor: auto !important; height: auto
 historicaerials.com##+js(alert-buster)
 adult-tv-channels.com,armdb.org,blacktv.top,boomboxradio.ru,cdniptvpotok.com,cdntvmedia.com,euroball.ru,eurotvsport1.ru,hdrezka.*,hello-rezka.*,hochu.tv,hotelki.tv,klubnichka.live,incvideo1.online,ontivi.net,live.domatv.net,guljaj.com,kingp2p.top,kinobro.online,magtv.top,mediamaniya.site,myru.top,nsk-tv.narod.ru,ontvtime-tv.top,oxax.tv,pokaz.me,rapp.su,ritsatv.ru,rustv.fun,rutele.top,rutv.pw,seir-sanduk.*,seirsanduk.*,smotret.*,smotret-tv.*,smotrettv.*,smotrim-tv.*,smotreshka-tv.*,smotritv.su,smotrufilm.ru,sportplu-s.ru,telik.live,telluri.ru,tennis-live.su,telek.online,tivix.co,tv11.ruvideo.site,tv-1-kinoserial.net,tvin.su,tvline.live,tvtut.top,voha.tv,vibe-tv.*,viks.tv,vsetv.click,yootv.online##+js(set, HTMLDivElement.prototype.oncontextmenu, null)
 antena1.live,canale-tv.net,rd-s.live,rdslive.net,tvonline24.net,weeb.tv##+js(aeld, contextmenu)
-bhoomtv.*,porntv.us,rustv.fun,xxxtv.us##+js(ra, oncontextmenu|onkeydown|onselectstart, body, complete)
-bhoomtv.*,porntv.us,xxxtv.us##+js(rmnt, script, contextmenu)
+porntv.us,rustv.fun,xxxtv.us##+js(ra, oncontextmenu|onkeydown|onselectstart, body, complete)
+porntv.us,xxxtv.us##+js(rmnt, script, contextmenu)
 tvnoov.com##+js(set, HTMLDivElement.prototype.oncontextmenu, trueFunc)
 televid.top,ontvtime.ru,zhdcdn1.li,freecam.ro##+js(aeld, contextmenu)
 televizia.org,webcamromania.ro##+js(aeld, contextmenu, preventDefault)
@@ -33301,6 +33316,11 @@ iplayerhls.com,morencius.com,hanerix.com,vibuxer.com,audinifer.com##+js(set, HTM
 buzau.net##+js(aeld, contextmenu)
 newslive.com,livenewschat.eu##+js(aeld, contextmenu, preventDefault)
 kwik.cx##+js(aeld, contextmenu, preventDefault)
+bhoomtv.*##+js(nosiif, debugger)
+bhoomtv.*##+js(aeld, contextmenu, preventDefault)
+bhoomtv.*##+js(aeld, keydown, preventDefault)
+bhoomtv.*##body[oncontextmenu="return false;"]:remove-attr(oncontextmenu)
+bhoomtv.*###playerContainer[oncontextmenu="return false;"]:remove-attr(oncontextmenu)
 @@||socialblade.com^$ghide
 socialblade.com##.cas-container
 socialblade.com##.cas-wide-container
@@ -38189,8 +38209,8 @@ ajc.com##+js(ra, class, div.story-paygate_placeholder, stay)
 ajc.com##div.video-blocker
 ajc.com##+js(set, window.Fusion.globalContent._id, 0)
 ajc.com##+js(set, window.Fusion.globalContent.content_restrictions.content_code, 0)
-alternatives-economiques.fr###temp-paywall
-alternatives-economiques.fr##+js(ra, style, div[data-ae-poool], stay)
+alternatives-economiques.fr##+js(ra, class, div.paywall-fallback, stay)
+alternatives-economiques.fr##div#paywall-fallback-message
 ambito.com##+js(cookie-remover, TDNotesRead)
 ||americanaffairsjournal.org/wp-content/mu-plugins/app/src/paywall/paywall.js$script,~third-party
 artforum.com##+js(cookie-remover, /^/)
