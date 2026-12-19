@@ -85,6 +85,7 @@ inclusion/exclusion rules, and `!#include` directive resolution via
 │                               # prepare-release, publish-release)
 ├── Dockerfile                  # Multi-stage build: test-output / build-output targets
 ├── package.json                # Package manifest and scripts
+├── pnpm-workspace.yaml         # pnpm dependency build-script allowlist
 ├── jest.config.js              # Jest configuration
 ├── .eslintrc.js                # ESLint configuration (airbnb-base)
 ├── .markdownlint.json          # Markdownlint configuration
@@ -284,13 +285,24 @@ Universal design principles the codebase should follow:
   a list of known replacements) as the second argument, then call the local
   `stripErrorCredentials()`; for the CLI error chain, call
   `redactErrorCredentials(error)` without a source. No further pass over the
-  result is needed. Use `stripSourceCredentials()` for known source display
-  values and pass it as the second argument to `sanitizeConfigurationForLog()`
-  so a source field in a configuration dump matches the header. Use
-  `stripKnownUrlCredentials()` for other URL values and
-  `stripUrlValueCredentials()` for free text. Do not re-scan an already rendered
-  document: a path-less URL can make the text up to a later `@` look like
-  userinfo.
+  result is needed. `stripSourceCredentials()` runs the local strict
+  authority/path pre-pass from `src/utils.js` first, then calls the package
+  `stripKnownUrlCredentials()` parser when an `@` remains, and finally calls
+  the package `redactErrorCredentials()` string pass when an `@` still remains.
+  Keep the local pre-pass: the package known-URL parser can leave part of a
+  username that contains whitespace and is quadratic on some repeated
+  prefixes. The package passes handle a scheme-less source, a password that
+  starts with whitespace, and leak-safe malformed forms such as a dotted
+  username with a `?` or `#` password. Use `stripSourceCredentials()` for known
+  source display values and pass it as the second argument to
+  `sanitizeConfigurationForLog()` so a source field in a configuration dump
+  matches the header. Use the local `stripKnownUrlCredentials()` in
+  `src/utils.js` for other URL values, for example `homepage`, configuration
+  keys, and values under unknown keys. That local function is authority-only
+  and does not scan the path, so `File:Logo@2x.png` stays unchanged. Use
+  `stripUrlValueCredentials()` for free text. Do not re-scan an already
+  rendered document: a path-less URL can make the text up to a later `@` look
+  like userinfo.
 - The free-text credential parser is a heuristic: it keeps text that reads as
   prose. It can keep a credential that is lexically identical to prose, and it
   can remove prose after a single-label intranet host. Do not add a one-off
@@ -320,7 +332,7 @@ Universal design principles the codebase should follow:
   ranges). When adding or updating a dependency, pin it to the version
   resolved in `pnpm-lock.yaml`; never lower a version below what the lockfile
   currently resolves to.
-- **Do not commit the `packageManager` field** — pnpm 10 auto-adds it to
+- **Do not commit the `packageManager` field** — pnpm 12 auto-adds it to
   `package.json` when pnpm commands are run. The `engines.pnpm` field is the
   single source of truth for the pnpm version; revert `packageManager` before
   committing if pnpm added it.
