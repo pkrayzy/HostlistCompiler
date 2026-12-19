@@ -87,7 +87,8 @@ jobs:
       - name: Build EasyList Optimized
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/101_optimized.txt
+            # curl -s https://filters.adtidy.org/ios/filters/101_optimized.txt
+            curl -s https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/thirdparties/easylist.txt
             echo ""
             curl -s https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt
             echo ""
@@ -99,7 +100,8 @@ jobs:
       - name: Build EasyPrivacy
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/118_optimized.txt
+            # curl -s https://filters.adtidy.org/ios/filters/118_optimized.txt
+            curl -s https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/thirdparties/easyprivacy.txt
             echo ""
             curl -s https://raw.githubusercontent.com/0xCUB3/wBlock/main/filters/ad-tracking-hosts.txt
             } > ./SourceLists/easyprivacy.txt
@@ -107,10 +109,19 @@ jobs:
       - name: Build EasyCookie
         run: |             
           {
-            curl -s https://filters.adtidy.org/ios/filters/122_optimized.txt
+            # curl -s https://filters.adtidy.org/ios/filters/122_optimized.txt
+            # echo ""
+            # curl -s https://filters.adtidy.org/ios/filters/207_optimized.txt
+            # echo ""
+            curl -s https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-annoyances.txt
             echo ""
-            curl -s https://filters.adtidy.org/ios/filters/207_optimized.txt
+            curl -s https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-cookies.txt
             echo ""
+            curl -s https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-social.txt
+            echo ""
+            curl -s https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-chat.txt
+            echo ""
+            curl -s https://ublockorigin.github.io/uAssetsCDN/thirdparties/easylist-newsletters.txt
             } > ./SourceLists/easycookie.txt
 
       - name: Build Scriptlets
@@ -139,6 +150,8 @@ jobs:
         run: |              
           {
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy.min.txt
+            echo ""
+            curl -s https://ublockorigin.github.io/uAssetsCDN/filters/privacy-removeparam.txt
             echo ""
             curl -s https://ublockorigin.github.io/uAssetsCDN/filters/badware.min.txt
             } > ./SourceLists/ublock_privacy.txt 
