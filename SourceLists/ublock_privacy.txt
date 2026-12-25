@@ -1,7 +1,7 @@
 ! Title: uBlock filters – Privacy
 ! Expires: 7 days
-! Last modified: Wed, 23 Dec 2026 06:38:10 +0000
-! Diff-Path: ../patches/2026.12.24.372.patch#ublock-privacy
+! Last modified: Fri, 25 Dec 2026 05:34:52 +0000
+! Diff-Path: ../patches/2026.12.25.432.patch#ublock-privacy
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/privacy.txt ***
@@ -2062,6 +2062,7 @@ x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})
 x.com##+js(no-xhr-if, viewer_context.json)
 x.com##+js(no-fetch-if, viewer_context.json)
+||api.x.com/1.1/session/update.json$xhr,method=post
 ||x.com/i/api/1.1/graphql/viewer_context.json$ping
 telegraph.co.uk##.onward-journey
 civitai.com##+js(no-fetch-if, faro.civitai.com)
@@ -2236,7 +2237,7 @@ cnn.com,play.discoveryplus.com,play.hbomax.com##+js(no-fetch-if, litix.io)
 m.economictimes.com##+js(nosiif, _grx)
 
 ! Title: AdGuard/uBO – URL Tracking Protection
-! Last modified: Sun, 13 Dec 2026 23:33:02 +0000
+! Last modified: Thu, 24 Dec 2026 11:47:04 +0000
 ! Expires: 7 days
 ! Description: |
 !   Filter that enhances privacy by removing tracking parameters from URLs.
@@ -5763,6 +5764,7 @@ $removeparam=search_domain,domain=ya.ru|yandex.*
 ||google.*/search$removeparam=oe
 ||google.*/websearch$removeparam=visit_id
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240242
+! https://github.com/uBlockOrigin/uAssets/issues/35863
 ! ||google.*/search$removeparam=biw
 ! ||google.*/search$removeparam=bih
 ! ||google.*/search$removeparam=sa
@@ -6309,8 +6311,8 @@ adguard.info,adguard.com,adguard.app##.hello_from_adguard_tracking_params
 
 ! Title: uBlock filters – Badware risks
 ! Expires: 5 days
-! Last modified: Wed, 23 Dec 2026 23:29:45 +0000
-! Diff-Path: ../patches/2026.12.24.372.patch#ublock-badware
+! Last modified: Fri, 25 Dec 2026 06:54:30 +0000
+! Diff-Path: ../patches/2026.12.25.432.patch#ublock-badware
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/badware.txt ***
@@ -11281,3 +11283,5 @@ msm-wroclaw.pl##+js(noeval-if, _0x)
 ||tenies-online.uno^$doc
 ||d33f51dyacx7bd.cloudfront.net^$all
 ||dcbbwymp1bhlf.cloudfront.net^$all
+||noamaddons.st^$all
+||kastropolites.com^$all
